@@ -1,0 +1,29 @@
+0x000: 3FC00113   # addi sp, x0, SP_INIT
+0x004: 100005B7   # lui a1, MMIO_UPPER
+0x008: 00458613   # addi a2, a1, 4
+0x00C: 00858693   # addi a3, a1, 8
+0x010: 00062023   # sw x0, 0(a2)
+0x014: 0005A283   # lw t0, 0(a1)
+0x018: FE028EE3   # beq t0, x0, WAIT_STATE
+0x01C: 00028513   # mv a0, t0
+0x020: 008000EF   # jal ra, COUNTDOWN_SUB
+0x024: FF1FF06F   # j WAIT_STATE
+0x028: FF010113   # addi sp, sp, -16
+0x02C: 00112623   # sw ra, 12(sp)
+0x030: 00812423   # sw s0, 8(sp)
+0x034: 00050413   # mv s0, a0
+0x038: 00862023   # sw s0, 0(a2)
+0x03C: 00400393   # addi t2, x0, 4
+0x040: 0006A303   # lw t1, 0(a3)
+0x044: 00031E63   # bne t1, x0, RESET_HIT
+0x048: FFF38393   # addi t2, t2, -1
+0x04C: FE039AE3   # bne t2, x0, DELAY_LOOP
+0x050: FFF40413   # addi s0, s0, -1
+0x054: FE8042E3   # blt x0, s0, COUNTDOWN_LOOP
+0x058: 00062023   # sw x0, 0(a2)
+0x05C: 0080006F   # j ENDING
+0x060: 00062023   # sw x0, 0(a2)
+0x064: 00812403   # lw s0, 8(sp)
+0x068: 00C12083   # lw ra, 12(sp)
+0x06C: 01010113   # addi sp, sp, 16
+0x070: 00008067   # ret

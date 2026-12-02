@@ -1,0 +1,50 @@
+0x000: 3FC00113   # addi sp, x0, SP_INIT
+0x004: 10000437   # lui s0, MMIO_UPPER
+0x008: 00042223   # sw x0, 4(s0)
+0x00C: 00042283   # lw t0, 0(s0)
+0x010: 00F2F513   # andi a0, t0, 15
+0x014: 0102F313   # andi t1, t0, 16
+0x018: 00031863   # bne t1, x0, SEQ_MODE
+0x01C: 03C000EF   # jal ra, FIB
+0x020: 00A42223   # sw a0, 4(s0)
+0x024: FE9FF06F   # j MAIN_LOOP
+0x028: 00050993   # mv s3, a0
+0x02C: 00000A13   # addi s4, x0, 0
+0x030: 000A0513   # mv a0, s4
+0x034: 024000EF   # jal ra, FIB
+0x038: 00A42223   # sw a0, 4(s0)
+0x03C: 064000EF   # jal ra, DELAY_SUB
+0x040: 00842383   # lw t2, 8(s0)
+0x044: FC0394E3   # bne t2, x0, MAIN_LOOP
+0x048: 001A0A13   # addi s4, s4, 1
+0x04C: 00198393   # addi t2, s3, 1
+0x050: FE7A40E3   # blt s4, t2, SEQ_LOOP
+0x054: FB9FF06F   # j MAIN_LOOP
+0x058: 00200293   # addi t0, x0, 2
+0x05C: 04554063   # blt a0, t0, FIB_BASE
+0x060: FF410113   # addi sp, sp, -12
+0x064: 00112423   # sw ra, 8(sp)
+0x068: 00912223   # sw s1, 4(sp)
+0x06C: 01212023   # sw s2, 0(sp)
+0x070: 00050493   # mv s1, a0
+0x074: FFF48513   # addi a0, s1, -1
+0x078: FE1FF0EF   # jal ra, FIB
+0x07C: 00050913   # mv s2, a0
+0x080: FFE48513   # addi a0, s1, -2
+0x084: FD5FF0EF   # jal ra, FIB
+0x088: 00A90533   # add a0, s2, a0
+0x08C: 00012903   # lw s2, 0(sp)
+0x090: 00412483   # lw s1, 4(sp)
+0x094: 00812083   # lw ra, 8(sp)
+0x098: 00C10113   # addi sp, sp, 12
+0x09C: 00008067   # ret
+0x0A0: FFC10113   # addi sp, sp, -4
+0x0A4: 00112023   # sw ra, 0(sp)
+0x0A8: 00400393   # addi t2, x0, 4
+0x0AC: 00842303   # lw t1, 8(s0)
+0x0B0: 00031663   # bne t1, x0, DLY_DONE
+0x0B4: FFF38393   # addi t2, t2, -1
+0x0B8: FE039AE3   # bne t2, x0, DLY_LOOP
+0x0BC: 00012083   # lw ra, 0(sp)
+0x0C0: 00410113   # addi sp, sp, 4
+0x0C4: 00008067   # ret

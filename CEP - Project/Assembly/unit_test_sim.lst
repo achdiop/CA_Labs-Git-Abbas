@@ -1,0 +1,25 @@
+0x000: 3FC00113   # addi sp, x0, 1020
+0x004: 10000437   # lui s0, 0x10000
+0x008: ABCDE2B7   # lui t0, 0xABCDE
+0x00C: FFB00313   # addi t1, x0, -5
+0x010: 00300393   # addi t2, x0, 3
+0x014: 00734663   # blt t1, t2, BLT_PASS
+0x018: 3E700493   # addi s1, x0, 999
+0x01C: 0240006F   # j DONE
+0x020: 0063CC63   # blt t2, t1, BLT_FAIL
+0x024: 05A00E13   # addi t3, x0, 0x5A
+0x028: 00FE7E93   # andi t4, t3, 0x0F
+0x02C: 018000EF   # jal ra, ADD_SUB
+0x030: 00A42223   # sw a0, 4(s0)
+0x034: 00C0006F   # j DONE
+0x038: 0EE00E93   # addi t4, x0, 0xEE
+0x03C: 01D42223   # sw t4, 4(s0)
+0x040: 00000063   # beq x0, x0, DONE
+0x044: FF810113   # addi sp, sp, -8
+0x048: 00112223   # sw ra, 4(sp)
+0x04C: 01D12023   # sw t4, 0(sp)
+0x050: 00012F03   # lw t5, 0(sp)
+0x054: 005F0513   # addi a0, t5, 5
+0x058: 00412083   # lw ra, 4(sp)
+0x05C: 00810113   # addi sp, sp, 8
+0x060: 00008067   # ret
